@@ -188,8 +188,7 @@ if len(st.session_state.df) > 0:
     for _, r in top.iterrows():
         report_lines.append(f"  - {r['Function']} :: {r['Task']} | {r['Category']} | score {r['Weighted Score']}")
 
-    txt_bytes = "
-".join(report_lines).encode("utf-8")
+    txt_bytes = "\n".join(report_lines).encode("utf-8")
     st.download_button("Download quick report (.txt)", data=txt_bytes, file_name="assessment_report.txt", mime="text/plain")
 
 else:
